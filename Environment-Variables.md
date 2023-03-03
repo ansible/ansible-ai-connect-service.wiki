@@ -17,7 +17,7 @@ this page so that the information remains updated.
 ### Contents
 - [Django-specific](#django-specific)
 - [Model Server](#model-server)
-- [GitHub Authentication](#github-authentication)
+- [Authentication](#ahentication)
 - [Ansible Risk Insight (ARI)](#ansible-risk-insight-ari)
 - [Production Environment/Pilot-related](#production-environmentpilot-related)
 - [API Rate Throttle, Analytics](#api-rate-throttle-analytics)
@@ -41,12 +41,13 @@ this page so that the information remains updated.
 | ANSIBLE_AI_MODEL_MESH_HOST | [_(This URL)_](https://model.wisdom.testing.ansible.com) (development), None (production) | Location of Model server | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py)| 
 | ANSIBLE_AI_MODEL_MESH_INFERENCE_PORT | 443 (development), None (production) | Port number of Model server | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py) [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) |
 
-## GitHub Authentication
+## Authentication
 | Name | Default | Description | Read by |
 |------|---------|-------------|---------|
 | SOCIAL_AUTH_GITHUB_TEAM_ID | 7188893 | GitHub team ID for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | SOCIAL_AUTH_GITHUB_TEAM_KEY | None | GitHub team Key for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | SOCIAL_AUTH_GITHUB_TEAM_SECRET | None | GitHub team secret for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
+| OAUTH2_ENABLE | None | Identifies if OAuth2 is enabled or not | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py), [model.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/users/models.py) | 
 
 ## [Ansible Risk Insight](https://github.com/ansible/ansible-risk-insight) (ARI)
 | Name | Default | Description | Read by |
