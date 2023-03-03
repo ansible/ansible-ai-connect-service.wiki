@@ -1,3 +1,14 @@
+
+---
+- [Django-specific](#django-specific)
+- [Model Server](#model-server)
+- [GitHub Authentication](#github-authentication)
+- [Ansible Risk Insight (ARI)](#ansible-risk-insight-ari)
+- [Production Environment/Pilot-related](#production-environmentpilot-related)
+- [API Rate Throttle, Analytics](#api-rate-throttle-analytics)
+---
+## Django-specific
+
 | Name | Default | Description | Read by |
 |------|---------|-------------|---------|
 | ANSIBLE_AI_CACHE_URI | redis://redis:6379 (development), None (production)| Location of Django cache (Redis). | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py)|
@@ -5,20 +16,40 @@
 | ANSIBLE_AI_DATABASE_NAME | None | Name of Django DB | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | ANSIBLE_AI_DATABASE_PASSWORD | None | Password of Django DB | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | ANSIBLE_AI_DATABASE_USER | None | User name of Django DB | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
+| DJANGO_SETTINGS_MODULE | main.settings.development | Django settings module | [wsgi.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/wsgi.py), [asgi.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/asgi.py), [manage.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/manage.py)  |
+| SECRET_KEY | None | A secret used for Django | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py), [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | 
+
+## Model Server
+| Name | Default | Description | Read by |
+|------|---------|-------------|---------|
 | ANSIBLE_AI_MODEL_MESH_HOST | [_(This URL)_](https://model.wisdom.testing.ansible.com) (development), None (production) | Location of Model server | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py)| 
 | ANSIBLE_AI_MODEL_MESH_INFERENCE_PORT | 443 (development), None (production) | Port number of Model server | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py) [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) |
-| ANSIBLE_WISDOM_DOMAIN | None | Domain for allowed hosts | [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | 
-| ARI_KB_PATH | /etc/ari/kb/ | Default KB (?) path for ARI (Ansible Risk Insight) | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
-| ARI_RULE_FOR_OUTPUT_RESULT | | | |
-| ARI_RULES | [ "P001", "P002", "P003", "P004", "W001", "W003", "W004", "W005", "W006", "W007", "W008", "W009", "W010", "W012", "W013"] | Rules to be used with ARI (Ansible Risk Insight)  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
-| COMPLETION_USER_RATE_THROTTLE | 10/minute | User rate throttle for the completion API | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| DJANGO_SETTINGS_MODULE | main.settings.development | Django settings module | [wsgi.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/wsgi.py), [asgi.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/asgi.py), [manage.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/manage.py)  |
-| ENABLE_ARI_POSTPROCESS | False | Enables ARI (Ansible Risk Insight) | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| PILOT_CONTACT | #ansible-wisdom-pilot on Internal Red Hat Slack | Contact point on Wisdom Pilot | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
-| PILOT_DOCS_URL | [_(This URL)_](https://drive.google.com/drive/folders/1cyjv_Ljz9I2IXY140S7_fjQsqZtxr_sg) | Document location for Wisdom Pilot | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| SECRET_KEY | None | A secret used for Django | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py), [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | 
-| SEGMENT_WRITE_KEY | None | Write key for sending analytic data to Segment.com | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
+
+## GitHub Authentication
+| Name | Default | Description | Read by |
+|------|---------|-------------|---------|
 | SOCIAL_AUTH_GITHUB_TEAM_ID | 7188893 | GitHub team ID for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | SOCIAL_AUTH_GITHUB_TEAM_KEY | None | GitHub team Key for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | SOCIAL_AUTH_GITHUB_TEAM_SECRET | None | GitHub team secret for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
+
+## [Ansible Risk Insight](https://github.com/ansible/ansible-risk-insight) (ARI)
+| Name | Default | Description | Read by |
+|------|---------|-------------|---------|
+| ARI_KB_PATH | /etc/ari/kb/ | Default KB (?) path for ARI | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
+| ARI_RULE_FOR_OUTPUT_RESULT | W007 | ARI rule for output result |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| ARI_RULES | [ P001, P002, P003, P004, W001, W003, W004, W005, W006, W007, W008, W009, W010, W012, W013] | Rules to be used with ARI  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
+| ENABLE_ARI_POSTPROCESS | False | Enables ARI  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+
+## Production Environment/Pilot-related
+| Name | Default | Description | Read by |
+|------|---------|-------------|---------|
+| ANSIBLE_WISDOM_DOMAIN | None | Domain for allowed hosts | [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | 
+| PILOT_CONTACT | #ansible-wisdom-pilot on Internal Red Hat Slack | Contact point on Wisdom Pilot | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
+| PILOT_DOCS_URL | [_(This URL)_](https://drive.google.com/drive/folders/1cyjv_Ljz9I2IXY140S7_fjQsqZtxr_sg) | Document location for Wisdom Pilot | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+
+## API Rate Throttle, Analytics
+| Name | Default | Description | Read by |
+|------|---------|-------------|---------|
+| COMPLETION_USER_RATE_THROTTLE | 10/minute | User rate throttle for the completion API | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| SEGMENT_WRITE_KEY | None | Write key for sending analytic data to Segment.com | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 
