@@ -1,4 +1,20 @@
 
+### About this page
+This page contains the list of **environment variables read by
+Wisdom Service**. Note that these variables are also specified
+in
+
+- **Resources used in deployment**
+    - [ansible-wisdom-ops/applications/wisdom-service/configmap.yaml](https://github.com/ansible/ansible-wisdom-ops/blob/main/applications/wisdom-service/configmap.yaml)
+    - [ansible-wisdom-ops/applications/wisdom-service/secret.yaml](https://github.com/ansible/ansible-wisdom-ops/blob/main/applications/wisdom-service/secret.yaml)
+- **Docker (Podman) Compose file**
+    - [/main/tools/docker-compose/compose.yaml](https://github.com/ansible/ansible-wisdom-service/blob/main/tools/docker-compose/compose.yaml#L18-L30)
+
+When you add/modify/delete any environment variables read by Wisdom Service, please consider to spend ten minutes to update
+this page so that the information remains updated.
+
+
+### Contents
 - [Django-specific](#django-specific)
 - [Model Server](#model-server)
 - [GitHub Authentication](#github-authentication)
