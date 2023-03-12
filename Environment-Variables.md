@@ -21,6 +21,7 @@ this page so that the information remains updated.
 - [Ansible Risk Insight (ARI)](#ansible-risk-insight-ari)
 - [Production Environment/Pilot-related](#production-environmentpilot-related)
 - [API Rate Throttle, Analytics](#api-rate-throttle-analytics)
+- [Mock Model](#mock-model)
 
 
 ## Django-specific
@@ -71,4 +72,12 @@ this page so that the information remains updated.
 |------|---------|-------------|---------|
 | COMPLETION_USER_RATE_THROTTLE | 10/minute | User rate throttle for the completion API | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | SEGMENT_WRITE_KEY | None | Write key for sending analytic data to Segment.com | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
+
+## Mock Model
+| Name | Default | Description | Read by |
+|------|---------|-------------|---------|
+| MOCK_MODEL_RESPONSE_BODY | '{"predictions":["  ansible.builtin.apt:\\n    name: nginx\\nupdate_cache: true\\n    state: present\\n"]}'  | Response body returned by the mock model  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| MOCK_MODEL_RESPONSE_LATENCY_MSEC | 3000 | Latency used by the mock client  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| MOCK_MODEL_RESPONSE_LATENCY_USE_JITTER | False | Whether jitter is used in latency by the mock client  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+ 
 
