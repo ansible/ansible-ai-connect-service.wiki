@@ -66,6 +66,7 @@ this page so that the information remains updated.
 | ANSIBLE_WISDOM_DOMAIN | None | Domain for allowed hosts | [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | 
 | PILOT_CONTACT | #ansible-wisdom-pilot on Internal Red Hat Slack | Contact point on Wisdom Pilot | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | PILOT_DOCS_URL | [_(This URL)_](https://drive.google.com/drive/folders/1cyjv_Ljz9I2IXY140S7_fjQsqZtxr_sg) | Document location for Wisdom Pilot | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| SIGNUP_URL | [_(This URL)_](https://www.redhat.com/en/engage/project-wisdom) | Sign-up page for Wisdom Pilot | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 
 ## API Rate Throttle, Analytics
 | Name | Default | Description | Read by |
