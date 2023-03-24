@@ -52,7 +52,7 @@ this page so that the information remains updated.
 | SOCIAL_AUTH_GITHUB_TEAM_ID | 7188893 | GitHub team ID for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | SOCIAL_AUTH_GITHUB_TEAM_KEY | None | GitHub team Key for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | SOCIAL_AUTH_GITHUB_TEAM_SECRET | None | GitHub team secret for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
-| OAUTH2_ENABLE | None | Identifies if OAuth2 is enabled or not | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py), [model.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/users/models.py) | 
+
 
 ## [Ansible Risk Insight](https://github.com/ansible/ansible-risk-insight) (ARI)
 | Name | Default | Description | Read by |
