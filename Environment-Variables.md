@@ -17,9 +17,10 @@ this page so that the information remains updated.
 ### Contents
 - [Django-specific](#django-specific)
 - [Model Server](#model-server)
+- [watsonx Code Assistant (WCA)](#watsonx-code-assistant-wca)
 - [Attributions](#attributions)
 - [Authentication](#authentication)
-- [Ansible Risk Insight (ARI)](#ansible-risk-insight-ari)
+- [Postprocessing/Ansible Risk Insight (ARI)](#postprocessing--ansible-risk-insight-ari)
 - [Production Environment/Pilot-related](#production-environmentpilot-related)
 - [API Rate Throttle, Analytics](#api-rate-throttle-analytics)
 - [Mock Model](#mock-model)
@@ -37,6 +38,10 @@ this page so that the information remains updated.
 | ANSIBLE_AI_DATABASE_USER | None | User name of Django DB | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | DJANGO_SETTINGS_MODULE | main.settings.development | Django settings module | [wsgi.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/wsgi.py), [asgi.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/asgi.py), [manage.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/manage.py)  |
 | SECRET_KEY | None | A secret used for Django | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py), [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | 
+| ALLOWED_CIDR_NETS | | | |
+| MULTI_TASK_MAX_REQUESTS | | | |
+| DJANGO_LOG_LEVEL | | | | 
+| LAUNCHDARKLY_SDK_KEY | | | |
 
 ## Model Server
 | Name | Default | Description | Read by |
@@ -46,6 +51,21 @@ this page so that the information remains updated.
 | ANSIBLE_AI_MODEL_MESH_API_TYPE | http | Protocol used for AI Model backend ("http", "grpc", or "mock" [=mock server backend]) | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | 
 | ANSIBLE_AI_MODEL_MESH_HOST | [_(This URL)_](https://model.wisdom.testing.ansible.com) (development), None (production) | Location of Model server | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py)| 
 | ANSIBLE_AI_MODEL_MESH_INFERENCE_PORT | 443 (development), None (production) | Port number of Model server | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py) [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) |
+| ANSIBLE_AI_MODEL_NAME | | | | 
+
+## watsonx Code Assistant (WCA)
+
+| Name | Default | Description | Read by |
+|------|---------|-------------|---------|
+| ANSIBLE_WCA_INFERENCE_URL | | | |
+| ANSIBLE_WCA_FREE_API_KEY | | | |
+| ANSIBLE_WCA_FREE_MODEL_ID | | | |
+| ANSIBLE_WCA_RETRY_COUNT | 4 | | | 
+| WCA_SECRET_MANAGER_ACCESS_KEY |  | | |
+| WCA_SECRET_MANAGER_SECRET_ACCESS_KEY |  | | |
+| WCA_SECRET_MANAGER_KMS_KEY_ID |  | | |
+| WCA_SECRET_MANAGER_PRIMARY_REGIONS |  | | |
+
 
 ## Attributions
 
@@ -67,15 +87,24 @@ this page so that the information remains updated.
 | SOCIAL_AUTH_GITHUB_TEAM_ID | 7188893 | GitHub team ID for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | SOCIAL_AUTH_GITHUB_TEAM_KEY | None | GitHub team Key for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | SOCIAL_AUTH_GITHUB_TEAM_SECRET | None | GitHub team secret for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
+| SOCIAL_AUTH_GITHUB_KEY | | | |
+| SOCIAL_AUTH_GITHUB_SECRET | | | |
+| SOCIAL_AUTH_OIDC_OIDC_ENDPOINT | | | |
+| SOCIAL_AUTH_OIDC_KEY | | | |
+| AUTHZ_BACKEND_TYPE | | | |
+| AUTHZ_SSO_CLIENT_ID | | | |
+| AUTHZ_SSO_CLIENT_SECRET | | | |
+| AUTHZ_SSO_SERVER | | | |
+| AUTHZ_API_SERVER | | | | 
 
-
-## [Ansible Risk Insight](https://github.com/ansible/ansible-risk-insight) (ARI)
+## Postprocessing / [Ansible Risk Insight](https://github.com/ansible/ansible-risk-insight) (ARI)
 | Name | Default | Description | Read by |
 |------|---------|-------------|---------|
 | ARI_KB_PATH | /etc/ari/kb/ | Default KB (?) path for ARI | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | ARI_RULE_FOR_OUTPUT_RESULT | W007 | ARI rule for output result |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | ARI_RULES | [ P001, P002, P003, P004, W001, W003, W004, W005, W006, W007, W008, W009, W010, W012, W013] | Rules to be used with ARI  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | ENABLE_ARI_POSTPROCESS | False | Enables ARI  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| ENABLE_ANSIBLE_LINT_POSTPROCESS | | | | 
 
 ## Production Environment/Pilot-related
 | Name | Default | Description | Read by |
@@ -95,7 +124,7 @@ this page so that the information remains updated.
 | Name | Default | Description | Read by |
 |------|---------|-------------|---------|
 | MOCK_MODEL_RESPONSE_BODY | '{"predictions":["  ansible.builtin.apt:\\n    name: nginx\\nupdate_cache: true\\n    state: present\\n"]}'  | Response body returned by the mock model  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| MOCK_MODEL_RESPONSE_LATENCY_MSEC | 3000 | Latency used by the mock client  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| MOCK_MODEL_RESPONSE_MAX_LATENCY_MSEC | 3000 | Latency used by the mock client  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | MOCK_MODEL_RESPONSE_LATENCY_USE_JITTER | False | Whether jitter is used in latency by the mock client  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
  
 
