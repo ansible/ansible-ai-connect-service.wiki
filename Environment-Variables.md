@@ -38,10 +38,10 @@ this page so that the information remains updated.
 | ANSIBLE_AI_DATABASE_USER | None | User name of Django DB | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | DJANGO_SETTINGS_MODULE | main.settings.development | Django settings module | [wsgi.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/wsgi.py), [asgi.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/asgi.py), [manage.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/manage.py)  |
 | SECRET_KEY | None | A secret used for Django | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py), [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | 
-| ALLOWED_CIDR_NETS | | | |
+| ALLOWED_CIDR_NETS | 10.0.0.0/8 | Alloed CIDR (Classless Inter-Domain Routing) networks. (Used for allowing Prometheus to scrape metrics) | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | MULTI_TASK_MAX_REQUESTS |10| Specifies the maximum # of tasks that can be sent at one time for multi-task generation | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | DJANGO_LOG_LEVEL | WARNING | Defines the logging level used for the root logger | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
-| LAUNCHDARKLY_SDK_KEY | | | |
+| LAUNCHDARKLY_SDK_KEY | None | SDK key for [LaunchDarkly](https://launchdarkly.com/) | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py)  |
 
 ## Model Server
 | Name | Default | Description | Read by |
@@ -51,20 +51,21 @@ this page so that the information remains updated.
 | ANSIBLE_AI_MODEL_MESH_API_TYPE | http | Protocol used for AI Model backend ("http", "grpc", "mock" [=mock server backend], or "wca") | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | 
 | ANSIBLE_AI_MODEL_MESH_HOST | [_(This URL)_](https://model.wisdom.testing.ansible.com) (development), None (production) | Location of Model server | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py)| 
 | ANSIBLE_AI_MODEL_MESH_INFERENCE_PORT | 443 (development), None (production) | Port number of Model server | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py) [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) |
-| ANSIBLE_AI_MODEL_NAME | | | | 
+| ANSIBLE_AI_MODEL_NAME | wisdom | AI model name | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 
 ## watsonx Code Assistant (WCA)
 
 | Name | Default | Description | Read by |
 |------|---------|-------------|---------|
-| ANSIBLE_WCA_INFERENCE_URL | | | |
-| ANSIBLE_WCA_FREE_API_KEY | | | |
-| ANSIBLE_WCA_FREE_MODEL_ID | | | |
-| ANSIBLE_WCA_RETRY_COUNT | 4 | | | 
-| WCA_SECRET_MANAGER_ACCESS_KEY |  | | |
-| WCA_SECRET_MANAGER_SECRET_ACCESS_KEY |  | | |
-| WCA_SECRET_MANAGER_KMS_KEY_ID |  | | |
-| WCA_SECRET_MANAGER_PRIMARY_REGIONS |  | | |
+| ANSIBLE_WCA_INFERENCE_URL | None | WCA inference API URL | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| ANSIBLE_WCA_FREE_API_KEY | None | WCA API key for free accounts  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| ANSIBLE_WCA_FREE_MODEL_ID | None | WCA Model ID for free accounts | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| ANSIBLE_WCA_RETRY_COUNT | 4 | Maximum retry count for WCA API calls | | 
+| WCA_SECRET_MANAGER_ACCESS_KEY | '' (empty string)  | Access key for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| WCA_SECRET_MANAGER_SECRET_ACCESS_KEY | '' (empty string) | Secret Access key for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| WCA_SECRET_MANAGER_KMS_KEY_ID | '' (empty string) | KMS key ID for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| WCA_SECRET_MANAGER_PRIMARY_REGION | '' (empty string) | AWS primary region for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
+| WCA_SECRET_MANAGER_REPLICA_REGIONS | '' (empty string)  | AWS replica regions for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 
 
 ## Attributions
