@@ -30,7 +30,6 @@ this page so that the information remains updated.
 
 | Name | Default | Description | Read by |
 |------|---------|-------------|---------|
-| ANSIBLE_AI_CACHE_URI | redis://redis:6379 (development), None (production)| Location of Django cache (Redis). | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py)|
 | ANSIBLE_AI_DATABASE_HOST | None | Location of Django DB host (Postgres)  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | ANSIBLE_AI_DATABASE_NAME | None | Name of Django DB | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | ANSIBLE_AI_DATABASE_PASSWORD | None | Password of Django DB | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
