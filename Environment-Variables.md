@@ -60,7 +60,7 @@ this page so that the information remains updated.
 | ANSIBLE_WCA_INFERENCE_URL | None | WCA inference API URL | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | ANSIBLE_WCA_FREE_API_KEY | None | WCA API key for free accounts  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | ANSIBLE_WCA_FREE_MODEL_ID | None | WCA Model ID for free accounts | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| ANSIBLE_WCA_RETRY_COUNT | 4 | Maximum retry count for WCA API calls | | 
+| ANSIBLE_WCA_RETRY_COUNT | 4 | Maximum retry count for WCA API calls | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | WCA_SECRET_MANAGER_ACCESS_KEY | '' (empty string)  | Access key for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | WCA_SECRET_MANAGER_SECRET_ACCESS_KEY | '' (empty string) | Secret Access key for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | WCA_SECRET_MANAGER_KMS_KEY_ID | '' (empty string) | KMS key ID for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
