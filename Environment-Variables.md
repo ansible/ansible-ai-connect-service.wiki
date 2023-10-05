@@ -19,7 +19,7 @@ this page so that the information remains updated.
 - [Model Server](#model-server)
 - [watsonx Code Assistant (WCA)](#watsonx-code-assistant-wca)
 - [Attributions](#attributions)
-- [Authentication](#authentication)
+- [Authentication/Authorization](#authenticationauthorization)
 - [Postprocessing/Ansible Risk Insight (ARI)](#postprocessing--ansible-risk-insight-ari)
 - [Production Environment/Pilot-related](#production-environmentpilot-related)
 - [API Rate Throttle, Analytics](#api-rate-throttle-analytics)
@@ -81,7 +81,7 @@ this page so that the information remains updated.
 | ANSIBLE_AI_SEARCH_DIMENSION | 384 | Search dimension for Attributions API | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | ANSIBLE_AI_SEARCH_METHOD | 'name:hnsw,space_type:innerproduct,engine:nmslib | Search methods for Attributions API | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 
-## Authentication
+## Authentication/Authorization
 | Name | Default | Description | Read by |
 |------|---------|-------------|---------|
 | SOCIAL_AUTH_GITHUB_TEAM_ID | 7188893 | GitHub team ID for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
@@ -89,13 +89,14 @@ this page so that the information remains updated.
 | SOCIAL_AUTH_GITHUB_TEAM_SECRET | None | GitHub team secret for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | SOCIAL_AUTH_GITHUB_KEY | None |GitHub Key for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | SOCIAL_AUTH_GITHUB_SECRET | None | GitHub secret for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| SOCIAL_AUTH_OIDC_OIDC_ENDPOINT | | | |
-| SOCIAL_AUTH_OIDC_KEY | | | |
-| AUTHZ_BACKEND_TYPE | | | |
-| AUTHZ_SSO_CLIENT_ID | | | |
-| AUTHZ_SSO_CLIENT_SECRET | | | |
-| AUTHZ_SSO_SERVER | | | |
-| AUTHZ_API_SERVER | | | | 
+| SOCIAL_AUTH_OIDC_OIDC_ENDPOINT | None | OpenID Connect Endpoint (for Red Hat SSO) | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| SOCIAL_AUTH_OIDC_KEY | None | OpenID Connect key | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| SOCIAL_AUTH_OIDC_SECRET | None | OpenID Connect secret | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| AUTHZ_BACKEND_TYPE | None | Backend type for authorization (authz) One of "ams", "ciam", "mock_true", "mock_false" | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| AUTHZ_SSO_CLIENT_ID | None | Client ID for authz |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| AUTHZ_SSO_CLIENT_SECRET | None | Client secret for authz |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| AUTHZ_SSO_SERVER | None | SSO server address for authz |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| AUTHZ_API_SERVER | None | API server address for authz |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 
 ## Postprocessing / [Ansible Risk Insight](https://github.com/ansible/ansible-risk-insight) (ARI)
 | Name | Default | Description | Read by |
