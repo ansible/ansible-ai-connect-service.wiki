@@ -39,8 +39,8 @@ this page so that the information remains updated.
 | DJANGO_SETTINGS_MODULE | main.settings.development | Django settings module | [wsgi.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/wsgi.py), [asgi.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/asgi.py), [manage.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/manage.py)  |
 | SECRET_KEY | None | A secret used for Django | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py), [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | 
 | ALLOWED_CIDR_NETS | | | |
-| MULTI_TASK_MAX_REQUESTS | | | |
-| DJANGO_LOG_LEVEL | | | | 
+| MULTI_TASK_MAX_REQUESTS |10| Specifies the maximum # of tasks that can be sent at one time for multi-task generation | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| DJANGO_LOG_LEVEL | WARNING | Defines the logging level used for the root logger | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | LAUNCHDARKLY_SDK_KEY | | | |
 
 ## Model Server
@@ -48,7 +48,7 @@ this page so that the information remains updated.
 |------|---------|-------------|---------|
 | ANSIBLE_AI_MODEL_MESH_API_HEALTHCHECK_PROTOCOL | https | Protocol used for health check on model server (grpc) | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | 
 | ANSIBLE_AI_MODEL_MESH_API_TIMEOUT | None (=no timeout) | Inference API timeout in secs | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| ANSIBLE_AI_MODEL_MESH_API_TYPE | http | Protocol used for AI Model backend ("http", "grpc", or "mock" [=mock server backend]) | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | 
+| ANSIBLE_AI_MODEL_MESH_API_TYPE | http | Protocol used for AI Model backend ("http", "grpc", "mock" [=mock server backend], or "wca") | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | 
 | ANSIBLE_AI_MODEL_MESH_HOST | [_(This URL)_](https://model.wisdom.testing.ansible.com) (development), None (production) | Location of Model server | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py)| 
 | ANSIBLE_AI_MODEL_MESH_INFERENCE_PORT | 443 (development), None (production) | Port number of Model server | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py) [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) |
 | ANSIBLE_AI_MODEL_NAME | | | | 
@@ -104,15 +104,18 @@ this page so that the information remains updated.
 | ARI_RULE_FOR_OUTPUT_RESULT | W007 | ARI rule for output result |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | ARI_RULES | [ P001, P002, P003, P004, W001, W003, W004, W005, W006, W007, W008, W009, W010, W012, W013] | Rules to be used with ARI  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | ENABLE_ARI_POSTPROCESS | False | Enables ARI  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| ENABLE_ANSIBLE_LINT_POSTPROCESS | | | | 
+| ENABLE_ANSIBLE_LINT_POSTPROCESS | False | Enables ansible-lint postprocess | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 
 ## Production Environment/Pilot-related
 | Name | Default | Description | Read by |
 |------|---------|-------------|---------|
 | ANSIBLE_WISDOM_DOMAIN | None | Domain for allowed hosts | [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | 
+| SIGNUP_URL | [_(This URL)_](https://www.redhat.com/en/engage/project-wisdom) | Sign-up page for Wisdom Pilot | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+
+<!---
 | PILOT_CONTACT | #ansible-wisdom-pilot on Internal Red Hat Slack | Contact point on Wisdom Pilot | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | PILOT_DOCS_URL | [_(This URL)_](https://drive.google.com/drive/folders/1cyjv_Ljz9I2IXY140S7_fjQsqZtxr_sg) | Document location for Wisdom Pilot | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| SIGNUP_URL | [_(This URL)_](https://www.redhat.com/en/engage/project-wisdom) | Sign-up page for Wisdom Pilot | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+-->
 
 ## API Rate Throttle, Analytics
 | Name | Default | Description | Read by |
