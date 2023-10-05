@@ -87,8 +87,8 @@ this page so that the information remains updated.
 | SOCIAL_AUTH_GITHUB_TEAM_ID | 7188893 | GitHub team ID for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | SOCIAL_AUTH_GITHUB_TEAM_KEY | None | GitHub team Key for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | SOCIAL_AUTH_GITHUB_TEAM_SECRET | None | GitHub team secret for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
-| SOCIAL_AUTH_GITHUB_KEY | | | |
-| SOCIAL_AUTH_GITHUB_SECRET | | | |
+| SOCIAL_AUTH_GITHUB_KEY | None |GitHub Key for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| SOCIAL_AUTH_GITHUB_SECRET | None | GitHub secret for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | SOCIAL_AUTH_OIDC_OIDC_ENDPOINT | | | |
 | SOCIAL_AUTH_OIDC_KEY | | | |
 | AUTHZ_BACKEND_TYPE | | | |
