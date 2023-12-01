@@ -127,8 +127,8 @@ this page so that the information remains updated.
 ## Documentation
 | Name | Default | Description | Read by | PR Link |
 |------|---------|-------------|---------|---------|
-| DOCUMENTATION_URL | https://docs.ai.ansible.redhat.com  | Documentation URL  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | #660 |
-| COMMERCIAL_DOCUMENTATION_URL | https://www.redhat.com/en/engage/ansible-lightspeed  | Commercial Documentation URL  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | #660 |
+| DOCUMENTATION_URL | https://docs.ai.ansible.redhat.com  | Documentation URL  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | [#660](https://github.com/ansible/ansible-wisdom-service/pull/660) |
+| COMMERCIAL_DOCUMENTATION_URL | https://www.redhat.com/en/engage/ansible-lightspeed  | Commercial Documentation URL  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | [#660](https://github.com/ansible/ansible-wisdom-service/pull/660) |
 
 
 ## Mock Model
