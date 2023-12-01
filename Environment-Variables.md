@@ -19,6 +19,7 @@ this page so that the information remains updated.
 - [Model Server/Inference](#model-serverinference)
 - [watsonx Code Assistant (WCA)](#watsonx-code-assistant-wca)
 - [Attributions](#attributions)
+- [Health Check](#health-check)
 - [Authentication/Authorization](#authenticationauthorization)
 - [Postprocessing/Ansible Risk Insight (ARI)](#postprocessing--ansible-risk-insight-ari)
 - [Production Environment/Pilot-related](#production-environmentpilot-related)
@@ -46,7 +47,6 @@ this page so that the information remains updated.
 ## Model Server/Inference
 | Name | Default | Description | Read by | PR Link |
 |------|---------|-------------|---------|---------|
-| ANSIBLE_AI_MODEL_MESH_API_HEALTHCHECK_PROTOCOL | https | Protocol used for health check on model server (grpc) | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | |
 | ANSIBLE_AI_MODEL_MESH_API_TIMEOUT | None (=no timeout) | Inference API timeout in secs | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
 | ANSIBLE_AI_MODEL_MESH_API_TYPE | http | Protocol used for AI Model backend ("http", "grpc", "mock" [=mock server backend], or "wca") | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | |
 | ANSIBLE_AI_MODEL_MESH_HOST | [_(This URL)_](https://model.wisdom.testing.ansible.com) (development), None (production) | Location of Model server | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py)| |
@@ -83,6 +83,17 @@ this page so that the information remains updated.
 | ANSIBLE_AI_SEARCH_MODEL | all-MiniLM-L6-v2 | Search model for Attributions API | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | ANSIBLE_AI_SEARCH_DIMENSION | 384 | Search dimension for Attributions API | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 | ANSIBLE_AI_SEARCH_METHOD | 'name:hnsw,space_type:innerproduct,engine:nmslib | Search methods for Attributions API | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
+
+## Health Check
+| Name | Default | Description | Read by | PR Link |
+|------|---------|-------------|---------|---------|
+| ANSIBLE_AI_MODEL_MESH_API_HEALTHCHECK_PROTOCOL | https | Protocol used for health check on model server (grpc) | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py), [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | |
+| ENABLE_HEALTHCHECK_ATTRIBUTION | True | Enable health check for attribution | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | [#693](https://github.com/ansible/ansible-wisdom-service/pull/693) |
+| ENABLE_HEALTHCHECK_AUTHORIZATION| True | Enable health check for authorization | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | [#693](https://github.com/ansible/ansible-wisdom-service/pull/693) |
+| ENABLE_HEALTHCHECK_MODEL_MESH | True | Enable health check for model mesh | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | [#693](https://github.com/ansible/ansible-wisdom-service/pull/693) |
+| ENABLE_HEALTHCHECK_SECRET_MANAGER | True | Enable health check for secret manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | [#693](https://github.com/ansible/ansible-wisdom-service/pull/693) |
+| ENABLE_HEALTHCHECK_WCA | True | Enable health check for WCA | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | [#693](https://github.com/ansible/ansible-wisdom-service/pull/693) |
+
 
 ## Authentication/Authorization
 | Name | Default | Description | Read by |
