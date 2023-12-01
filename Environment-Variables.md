@@ -7,7 +7,7 @@ in
 - **Resources used in deployment**
     - [ansible-wisdom-ops/applications/wisdom-service/configmap.yaml](https://github.com/ansible/ansible-wisdom-ops/blob/main/applications/wisdom-service/configmap.yaml)
     - [ansible-wisdom-ops/applications/wisdom-service/secret.yaml](https://github.com/ansible/ansible-wisdom-ops/blob/main/applications/wisdom-service/secret.yaml)
-    - For ENV vars coming from secrets, please refer to [secret structure](./Secrets-structure-for-deployment)
+    - For ENV vars coming from secrets, please refer to [secret structure](https://github.com/ansible/ansible-wisdom-ops/wiki/Secrets-structure-for-deployment)
 - **Docker (Podman) Compose file**
     - [/main/tools/docker-compose/compose.yaml](https://github.com/ansible/ansible-wisdom-service/blob/main/tools/docker-compose/compose.yaml#L18-L30)
 
