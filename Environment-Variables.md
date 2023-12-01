@@ -23,6 +23,7 @@ this page so that the information remains updated.
 - [Postprocessing/Ansible Risk Insight (ARI)](#postprocessing--ansible-risk-insight-ari)
 - [Production Environment/Pilot-related](#production-environmentpilot-related)
 - [API Rate Throttle, Analytics](#api-rate-throttle-analytics)
+- [Documentation](#documentation)
 - [Mock Model](#mock-model)
 
 
@@ -122,7 +123,13 @@ this page so that the information remains updated.
 | Name | Default | Description | Read by |
 |------|---------|-------------|---------|
 | COMPLETION_USER_RATE_THROTTLE | 10/minute | User rate throttle for the completion API | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| SEGMENT_WRITE_KEY | None | Write key for sending analytic data to Segment.com | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
+| SEGMENT_WRITE_KEY | None | Write key for sending analytic data to Segment.com | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+## Documentation
+| Name | Default | Description | Read by | PR Link |
+|------|---------|-------------|---------|---------|
+| DOCUMENTATION_URL | https://docs.ai.ansible.redhat.com  | Documentation URL  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | #660 |
+| COMMERCIAL_DOCUMENTATION_URL | https://www.redhat.com/en/engage/ansible-lightspeed  | Commercial Documentation URL  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | #660 |
+
 
 ## Mock Model
 | Name | Default | Description | Read by |
