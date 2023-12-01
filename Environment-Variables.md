@@ -25,7 +25,7 @@ this page so that the information remains updated.
 - [Production Environment/Pilot-related](#production-environmentpilot-related)
 - [API Rate Throttle, Analytics](#api-rate-throttle-analytics)
 - [Documentation](#documentation)
-- [Mock Model](#mock-model)
+- [Mock Model/Client](#mock-modelclient)
 
 
 ## Django-specific
@@ -57,17 +57,21 @@ this page so that the information remains updated.
 
 ## watsonx Code Assistant (WCA)
 
-| Name | Default | Description | Read by |
-|------|---------|-------------|---------|
-| ANSIBLE_WCA_INFERENCE_URL | None | WCA inference API URL | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| ANSIBLE_WCA_FREE_API_KEY | None | WCA API key for free accounts  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| ANSIBLE_WCA_FREE_MODEL_ID | None | WCA Model ID for free accounts | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| ANSIBLE_WCA_RETRY_COUNT | 4 | Maximum retry count for WCA API calls | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
-| WCA_SECRET_MANAGER_ACCESS_KEY | '' (empty string)  | Access key for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| WCA_SECRET_MANAGER_SECRET_ACCESS_KEY | '' (empty string) | Secret Access key for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| WCA_SECRET_MANAGER_KMS_KEY_ID | '' (empty string) | KMS key ID for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| WCA_SECRET_MANAGER_PRIMARY_REGION | '' (empty string) | AWS primary region for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
-| WCA_SECRET_MANAGER_REPLICA_REGIONS | '' (empty string)  | AWS replica regions for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
+| Name | Default | Description | Read by | PR Link |
+|------|---------|-------------|---------|---------|
+| ANSIBLE_WCA_INFERENCE_URL | None | WCA inference API URL | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| ANSIBLE_WCA_FREE_API_KEY | None | WCA API key for free accounts  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| ANSIBLE_WCA_FREE_MODEL_ID | None | WCA Model ID for free accounts | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| ANSIBLE_WCA_RETRY_COUNT | 4 | Maximum retry count for WCA API calls | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| WCA_SECRET_MANAGER_ACCESS_KEY | '' (empty string)  | Access key for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| WCA_SECRET_MANAGER_SECRET_ACCESS_KEY | '' (empty string) | Secret Access key for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| WCA_SECRET_MANAGER_KMS_KEY_ID | '' (empty string) | KMS key ID for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| WCA_SECRET_MANAGER_PRIMARY_REGION | '' (empty string) | AWS primary region for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| WCA_SECRET_MANAGER_REPLICA_REGIONS | '' (empty string)  | AWS replica regions for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| WCA_CLIENT_BACKEND_TYPE | wcaclient (production), dummy (development) | WCA client backend type | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py)  [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py) | [#720](https://github.com/ansible/ansible-wisdom-service/pull/720) | |
+| WCA_SECRET_BACKEND_TYPE | aws_sm (production), dummy (development) | WCA secret backend type | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py)  [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py) | [#720](https://github.com/ansible/ansible-wisdom-service/pull/720) |
+| WCA_SECRET_DUMMY_SECRETS | '' (empty string) | WCA dummy secrets | [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py) | [#720](https://github.com/ansible/ansible-wisdom-service/pull/720) |
+
 
 
 ## Attributions
@@ -107,7 +111,7 @@ this page so that the information remains updated.
 | SOCIAL_AUTH_OIDC_OIDC_ENDPOINT | None | OpenID Connect Endpoint (for Red Hat SSO) | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | SOCIAL_AUTH_OIDC_KEY | None | OpenID Connect key | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | SOCIAL_AUTH_OIDC_SECRET | None | OpenID Connect secret | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| AUTHZ_BACKEND_TYPE | None | Backend type for authorization (authz) One of "ams", "ciam", "mock_true", "mock_false" | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| AUTHZ_BACKEND_TYPE | None | Backend type for authorization (authz) One of "ams", "ciam", "mock_true", "mock_false" or "dummy" | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py) |
 | AUTHZ_SSO_CLIENT_ID | None | Client ID for authz |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | AUTHZ_SSO_CLIENT_SECRET | None | Client secret for authz |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | AUTHZ_SSO_SERVER | None | SSO server address for authz |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
@@ -145,11 +149,13 @@ this page so that the information remains updated.
 | COMMERCIAL_DOCUMENTATION_URL | https://www.redhat.com/en/engage/ansible-lightspeed  | Commercial Documentation URL  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | [#660](https://github.com/ansible/ansible-wisdom-service/pull/660) |
 
 
-## Mock Model
-| Name | Default | Description | Read by |
-|------|---------|-------------|---------|
-| MOCK_MODEL_RESPONSE_BODY | '{"predictions":["  ansible.builtin.apt:\\n    name: nginx\\nupdate_cache: true\\n    state: present\\n"]}'  | Response body returned by the mock model  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| MOCK_MODEL_RESPONSE_MAX_LATENCY_MSEC | 3000 | Latency used by the mock client  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| MOCK_MODEL_RESPONSE_LATENCY_USE_JITTER | False | Whether jitter is used in latency by the mock client  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+## Mock Model/Client
+| Name | Default | Description | Read by | PR Link |
+|------|---------|-------------|---------|---------|
+| MOCK_MODEL_RESPONSE_BODY | '{"predictions":["  ansible.builtin.apt:\\n    name: nginx\\nupdate_cache: true\\n    state: present\\n"]}'  | Response body returned by the mock model  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| MOCK_MODEL_RESPONSE_MAX_LATENCY_MSEC | 3000 | Latency used by the mock client  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| MOCK_MODEL_RESPONSE_LATENCY_USE_JITTER | False | Whether jitter is used in latency by the mock client  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| AUTHZ_DUMMY_USERS_WITH_SEAT | gleboude1@redhat.com | Dummy users with seat |  [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py) | [#720](https://github.com/ansible/ansible-wisdom-service/pull/720) |
+| AUTHZ_DUMMY_RH_ORG_ADMINS | gleboude1@redhat.com | Dummy Red Hat org admins |  [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py) | [#720](https://github.com/ansible/ansible-wisdom-service/pull/720) |
+| AUTHZ_DUMMY_ORGS_WITH_SUBSCRIPTION | 11009103 | Dummy orgs with subscription |  [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py) | [#720](https://github.com/ansible/ansible-wisdom-service/pull/720) |
  
-
