@@ -23,7 +23,7 @@ this page so that the information remains updated.
 - [Health Check](#health-check)
 - [Authentication/Authorization](#authenticationauthorization)
 - [Postprocessing/Ansible Risk Insight (ARI)](#postprocessing--ansible-risk-insight-ari)
-- [Production Environment/Pilot-related](#production-environmentpilot-related)
+- [Production Environment/Pilot-related/Deployment](#production-environmentpilot-relateddeployment)
 - [API Rate Throttle, Analytics](#api-rate-throttle-analytics)
 - [Documentation](#documentation)
 - [Mock Model/Client](#mock-modelclient)
@@ -61,8 +61,8 @@ this page so that the information remains updated.
 | Name | Default | Description | Read by | PR Link |
 |------|---------|-------------|---------|---------|
 | ANSIBLE_WCA_INFERENCE_URL | None | WCA inference API URL | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
-| ANSIBLE_WCA_FREE_API_KEY | None | WCA API key for free accounts  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
-| ANSIBLE_WCA_FREE_MODEL_ID | None | WCA Model ID for free accounts | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| ANSIBLE_WCA_HEALTHCHECK_API_KEY | None | WCA API key for healthcheck (previously named as ANSIBLE_WCA_FREE_API_KEY)  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | [#811](https://github.com/ansible/ansible-wisdom-service/pull/811) |
+| ANSIBLE_WCA_HEALTHCHECK_MODEL_ID | None | WCA Model ID for healthcheck (previously named as ANSIBLE_WCA_FREE_MODEL_ID) | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | [#811](https://github.com/ansible/ansible-wisdom-service/pull/811) |
 | ANSIBLE_WCA_RETRY_COUNT | 4 | Maximum retry count for WCA API calls | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
 | WCA_SECRET_MANAGER_ACCESS_KEY | '' (empty string)  | Access key for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
 | WCA_SECRET_MANAGER_SECRET_ACCESS_KEY | '' (empty string) | Secret Access key for WCA Secret Manager | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
@@ -102,21 +102,22 @@ this page so that the information remains updated.
 
 
 ## Authentication/Authorization
-| Name | Default | Description | Read by |
-|------|---------|-------------|---------|
-| SOCIAL_AUTH_GITHUB_TEAM_ID | 7188893 | GitHub team ID for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
-| SOCIAL_AUTH_GITHUB_TEAM_KEY | None | GitHub team Key for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
-| SOCIAL_AUTH_GITHUB_TEAM_SECRET | None | GitHub team secret for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
-| SOCIAL_AUTH_GITHUB_KEY | None |GitHub Key for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| SOCIAL_AUTH_GITHUB_SECRET | None | GitHub secret for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| SOCIAL_AUTH_OIDC_OIDC_ENDPOINT | None | OpenID Connect Endpoint (for Red Hat SSO) | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| SOCIAL_AUTH_OIDC_KEY | None | OpenID Connect key | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| SOCIAL_AUTH_OIDC_SECRET | None | OpenID Connect secret | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| AUTHZ_BACKEND_TYPE | None | Backend type for authorization (authz) One of "ams", "ciam", "mock_true", "mock_false" or "dummy" | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py) |
-| AUTHZ_SSO_CLIENT_ID | None | Client ID for authz |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| AUTHZ_SSO_CLIENT_SECRET | None | Client secret for authz |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| AUTHZ_SSO_SERVER | None | SSO server address for authz |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| AUTHZ_API_SERVER | None | API server address for authz |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
+| Name | Default | Description | Read by | PR Link |
+|------|---------|-------------|---------|---------|
+| SOCIAL_AUTH_GITHUB_TEAM_ID | 7188893 | GitHub team ID for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |  |
+| SOCIAL_AUTH_GITHUB_TEAM_KEY | None | GitHub team Key for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |  |
+| SOCIAL_AUTH_GITHUB_TEAM_SECRET | None | GitHub team secret for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |  |
+| SOCIAL_AUTH_GITHUB_KEY | None |GitHub Key for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| SOCIAL_AUTH_GITHUB_SECRET | None | GitHub secret for authentication | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| SOCIAL_AUTH_OIDC_OIDC_ENDPOINT | None | OpenID Connect Endpoint (for Red Hat SSO) | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| SOCIAL_AUTH_OIDC_KEY | None | OpenID Connect key | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| SOCIAL_AUTH_OIDC_SECRET | None | OpenID Connect secret | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| AUTHZ_BACKEND_TYPE | None | Backend type for authorization (authz) One of "ams", "ciam", "mock_true", "mock_false" or "dummy" | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) [development.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/development.py) | |
+| AUTHZ_SSO_CLIENT_ID | None | Client ID for authz |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| AUTHZ_SSO_CLIENT_SECRET | None | Client secret for authz |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| AUTHZ_SSO_SERVER | None | SSO server address for authz |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| AUTHZ_API_SERVER | None | API server address for authz |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| AMS_ORG_CACHE_TIMEOUT_SEC | 60 * 60 * 24 | Timeout value for AMS org cache in seconds |  [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | [#755](https://github.com/ansible/ansible-wisdom-service/pull/755) |
 
 ## Postprocessing / [Ansible Risk Insight](https://github.com/ansible/ansible-risk-insight) (ARI)
 | Name | Default | Description | Read by |
@@ -127,11 +128,13 @@ this page so that the information remains updated.
 | ENABLE_ARI_POSTPROCESS | False | Enables ARI  | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
 | ENABLE_ANSIBLE_LINT_POSTPROCESS | False | Enables ansible-lint postprocess | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
 
-## Production Environment/Pilot-related
-| Name | Default | Description | Read by |
-|------|---------|-------------|---------|
-| ANSIBLE_WISDOM_DOMAIN | None | Domain for allowed hosts | [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | 
-| SIGNUP_URL | [_(This URL)_](https://www.redhat.com/en/engage/project-wisdom) | Sign-up page for Wisdom Pilot | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+## Production Environment/Pilot-related/Deployment
+| Name | Default | Description | Read by | PR Link |
+|------|---------|-------------|---------|---------|
+| ANSIBLE_WISDOM_DOMAIN | None | Domain for allowed hosts | [production.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/production.py) | |
+| SIGNUP_URL | [_(This URL)_](https://www.redhat.com/en/engage/project-wisdom) | Sign-up page for Wisdom Pilot | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| TERMS_NOT_APPLICABLE | false | Allow terms bypass for local users | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | [#780](https://github.com/ansible/ansible-wisdom-service/pull/780) |
+| DEPLOYMENT_MODE | "saas" | Specifies the deployment mode ("saas" or "upstream") | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | [#801](https://github.com/ansible/ansible-wisdom-service/pull/801) |
 
 <!---
 | PILOT_CONTACT | #ansible-wisdom-pilot on Internal Red Hat Slack | Contact point on Wisdom Pilot | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | 
@@ -139,10 +142,15 @@ this page so that the information remains updated.
 -->
 
 ## API Rate Throttle, Analytics
-| Name | Default | Description | Read by |
-|------|---------|-------------|---------|
-| COMPLETION_USER_RATE_THROTTLE | 10/minute | User rate throttle for the completion API | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
-| SEGMENT_WRITE_KEY | None | Write key for sending analytic data to Segment.com | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) |
+| Name | Default | Description | Read by | PR Link |
+|------|---------|-------------|---------|---------|
+| COMPLETION_USER_RATE_THROTTLE | 10/minute | User rate throttle for the completion API | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| SEGMENT_WRITE_KEY | None | Write key for sending analytic data to Segment.com | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | |
+| SEGMENT_ANALYTICS_WRITE_KEY | None | Write key for sending analytic data to Segment.com for analytics telemetry | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py) | [#741](https://github.com/ansible/ansible-wisdom-service/pull/741) |
+| ME_USER_CACHE_TIMEOUT_SEC | 30 | Timeout value for the /me API in seconds | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py)  | [#751](https://github.com/ansible/ansible-wisdom-service/pull/751) |
+| ME_USER_RATE_THROTTLE | 50/minute | Rate throttle for the /me API | [base.py](https://github.com/ansible/ansible-wisdom-service/blob/main/ansible_wisdom/main/settings/base.py)  | [#751](https://github.com/ansible/ansible-wisdom-service/pull/751) |
+
+
 ## Documentation
 | Name | Default | Description | Read by | PR Link |
 |------|---------|-------------|---------|---------|
