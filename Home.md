@@ -1,1 +1,1 @@
-Welcome to the ansible-wisdom-service wiki!
+Welcome to the ansible-ai-connect-service wiki!
